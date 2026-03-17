@@ -1,0 +1,308 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root,
+  :root.serene {
+    --background: 210 20% 98%;
+    --foreground: 220 12% 18%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 12% 18%;
+
+    --popover: 210 20% 98%;
+    --popover-foreground: 220 12% 18%;
+
+    --primary: 220 10% 24%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 16% 94%;
+    --secondary-foreground: 220 10% 24%;
+
+    --muted: 210 14% 95%;
+    --muted-foreground: 220 8% 46%;
+
+    --accent: 210 12% 92%;
+    --accent-foreground: 220 10% 24%;
+
+    --destructive: 0 65% 55%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 14% 88%;
+    --input: 210 14% 88%;
+    --ring: 220 10% 24%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 210 20% 97%;
+    --sidebar-foreground: 220 12% 18%;
+    --sidebar-primary: 220 10% 24%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 14% 93%;
+    --sidebar-accent-foreground: 220 12% 18%;
+    --sidebar-border: 210 14% 88%;
+    --sidebar-ring: 220 10% 24%;
+
+    --golden-glow: 210 16% 90%;
+    --warm-cream: 210 20% 98%;
+    --deep-earth: 220 12% 18%;
+    --soft-sage: 210 14% 92%;
+    --highlight-yellow: 42 18% 88%;
+    --highlight-green: 160 8% 88%;
+    --highlight-pink: 330 10% 90%;
+    --reader-bg: 0 0% 100%;
+    --reader-text: 220 12% 18%;
+
+    --font-reading: 'Crimson Pro', Georgia, serif;
+    --font-ui: 'DM Sans', system-ui, sans-serif;
+
+    --shadow-soft: 0 2px 12px -2px hsl(220 10% 24% / 0.06);
+    --shadow-card: 0 10px 30px -10px hsl(220 12% 18% / 0.08);
+    --shadow-glow: 0 0 30px -8px hsl(210 16% 90% / 0.22);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-ui);
+    background-image:
+      radial-gradient(circle at 12% 10%, hsl(210 40% 96% / 0.95), transparent 24%),
+      radial-gradient(circle at 88% 12%, hsl(200 36% 96% / 0.9), transparent 22%),
+      radial-gradient(circle at 50% 100%, hsl(30 28% 96% / 0.75), transparent 24%),
+      linear-gradient(180deg, hsl(var(--warm-cream)), hsl(var(--background)));
+    background-attachment: fixed;
+  }
+
+  .font-reading {
+    font-family: var(--font-reading);
+  }
+
+  .font-ui {
+    font-family: var(--font-ui);
+  }
+}
+
+@layer components {
+  .reading-page {
+    @apply bg-reader text-reader-foreground font-reading leading-relaxed;
+  }
+
+  .highlight-yellow {
+    background-color: hsl(var(--highlight-yellow));
+    border-radius: 2px;
+    padding: 1px 0;
+  }
+
+  .highlight-green {
+    background-color: hsl(var(--highlight-green));
+    border-radius: 2px;
+    padding: 1px 0;
+  }
+
+  .highlight-pink {
+    background-color: hsl(var(--highlight-pink));
+    border-radius: 2px;
+    padding: 1px 0;
+  }
+
+  .golden-divider {
+    @apply h-px w-full;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border)) 20%,
+      hsl(var(--primary)) 50%,
+      hsl(var(--border)) 80%,
+      transparent
+    );
+  }
+
+  .spiritual-shell {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spiritual-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 15% 20%, hsl(var(--card) / 0.95), transparent 22%),
+      radial-gradient(circle at 85% 12%, hsl(var(--muted) / 0.9), transparent 20%),
+      linear-gradient(180deg, transparent, hsl(var(--background) / 0.75) 50%);
+    z-index: -1;
+  }
+
+  .ornament-card {
+    background:
+      linear-gradient(145deg, hsl(var(--card) / 0.98), hsl(var(--card) / 0.94)),
+      radial-gradient(circle at top right, hsl(var(--muted) / 0.85), transparent 30%);
+    box-shadow: 0 24px 60px -38px hsl(var(--deep-earth) / 0.14);
+  }
+
+  .sunrise-chip {
+    background: linear-gradient(135deg, hsl(var(--muted) / 0.95), hsl(var(--card) / 0.98));
+    border: 1px solid hsl(var(--border) / 0.9);
+  }
+
+  .timeline-line {
+    background: linear-gradient(180deg, hsl(var(--primary) / 0.22), hsl(var(--border) / 0.85));
+  }
+
+  .glass-strip {
+    background: linear-gradient(180deg, hsl(var(--card) / 0.94), hsl(var(--card) / 0.88));
+    backdrop-filter: blur(18px);
+  }
+
+  .soft-panel {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.98), hsl(var(--card) / 0.94)),
+      radial-gradient(circle at top left, hsl(210 30% 97% / 0.9), transparent 32%);
+    border: 1px solid hsl(var(--border) / 0.82);
+    box-shadow: 0 22px 60px -42px hsl(var(--deep-earth) / 0.14);
+  }
+
+  .lotus-card {
+    background:
+      radial-gradient(circle at top left, hsl(var(--muted) / 0.85), transparent 26%),
+      radial-gradient(circle at bottom right, hsl(var(--secondary) / 0.85), transparent 28%),
+      linear-gradient(160deg, hsl(var(--card) / 0.99), hsl(var(--card) / 0.95));
+    border: 1px solid hsl(var(--border) / 0.85);
+    box-shadow: 0 18px 50px -36px hsl(var(--deep-earth) / 0.16);
+  }
+
+  .section-halo {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-halo::after {
+    content: "";
+    position: absolute;
+    inset: auto -10% -80% auto;
+    width: 220px;
+    height: 220px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, hsl(var(--muted) / 0.8), transparent 65%);
+    pointer-events: none;
+  }
+
+  .landing-grid {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.28) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.28) 1px, transparent 1px);
+    background-size: 34px 34px;
+    background-position: center;
+  }
+
+  .landing-orb {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .landing-orb::before {
+    content: "";
+    position: absolute;
+    inset: -18% auto auto -10%;
+    width: 180px;
+    height: 180px;
+    border-radius: 9999px;
+    background: radial-gradient(circle, hsl(210 45% 95% / 0.95), transparent 68%);
+    pointer-events: none;
+  }
+
+  .action-card {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.985), hsl(var(--card) / 0.95)),
+      radial-gradient(circle at top right, hsl(var(--muted) / 0.75), transparent 28%);
+    border: 1px solid hsl(var(--border) / 0.8);
+    box-shadow: 0 22px 55px -40px hsl(var(--deep-earth) / 0.18);
+  }
+
+  .action-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 26px 60px -40px hsl(var(--deep-earth) / 0.2);
+  }
+
+  .editor-panel {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.985), hsl(var(--card) / 0.96)),
+      radial-gradient(circle at top left, hsl(210 28% 97% / 0.8), transparent 34%);
+    border: 1px solid hsl(var(--border) / 0.82);
+    box-shadow: 0 18px 48px -38px hsl(var(--deep-earth) / 0.14);
+  }
+
+  .feed-card {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.99), hsl(var(--card) / 0.955)),
+      radial-gradient(circle at top right, hsl(var(--muted) / 0.65), transparent 28%);
+    border: 1px solid hsl(var(--border) / 0.78);
+    box-shadow: 0 16px 44px -38px hsl(var(--deep-earth) / 0.14);
+  }
+
+  .feed-card:hover {
+    box-shadow: 0 20px 52px -38px hsl(var(--deep-earth) / 0.18);
+  }
+
+  .timeline-card {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.985), hsl(var(--card) / 0.95)),
+      radial-gradient(circle at top left, hsl(210 28% 97% / 0.78), transparent 30%);
+    border: 1px solid hsl(var(--border) / 0.78);
+    box-shadow: 0 16px 42px -36px hsl(var(--deep-earth) / 0.12);
+  }
+
+  .admin-shell-card {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.99), hsl(var(--card) / 0.955)),
+      radial-gradient(circle at top right, hsl(var(--muted) / 0.7), transparent 30%);
+    border: 1px solid hsl(var(--border) / 0.8);
+    box-shadow: 0 18px 48px -38px hsl(var(--deep-earth) / 0.15);
+  }
+
+  .admin-stat-card {
+    background:
+      linear-gradient(180deg, hsl(var(--card) / 0.99), hsl(var(--card) / 0.96)),
+      radial-gradient(circle at top left, hsl(210 28% 97% / 0.82), transparent 30%);
+    border: 1px solid hsl(var(--border) / 0.78);
+    box-shadow: 0 14px 36px -34px hsl(var(--deep-earth) / 0.12);
+  }
+
+  .story-chip {
+    background: hsl(var(--background) / 0.9);
+    border: 1px solid hsl(var(--border) / 0.75);
+  }
+
+  .reader-block-a {
+    background: linear-gradient(180deg, hsl(210 40% 97% / 0.95), hsl(210 34% 96% / 0.9));
+    border-color: hsl(210 22% 88% / 0.95);
+  }
+
+  .reader-block-b {
+    background: linear-gradient(180deg, hsl(35 42% 97% / 0.95), hsl(34 30% 96% / 0.88));
+    border-color: hsl(35 18% 88% / 0.95);
+  }
+
+  .reader-block-c {
+    background: linear-gradient(180deg, hsl(190 32% 97% / 0.95), hsl(195 24% 96% / 0.88));
+    border-color: hsl(190 18% 88% / 0.95);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
